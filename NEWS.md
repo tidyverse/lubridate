@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* English month names in `mdy()` and `parse_date_time()` now recognize
+  `Sept` as September (#1204, #1224).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.
