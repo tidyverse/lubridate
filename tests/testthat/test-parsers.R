@@ -103,6 +103,16 @@ test_that("ymd parser warns on failed parsing", {
   expect_warning(ymd("2018-02-30", quiet = FALSE), ".*failed to parse")
 })
 
+test_that("English month orders recognize Sept as September", {
+  dates <- c("Sept 10 2023", "Sept, 13, 2023", "September 10 2023", "Sep 10 2023")
+  expected <- as.Date(c("2023-09-10", "2023-09-13", "2023-09-10", "2023-09-10"))
+  expect_equal(mdy(dates), expected)
+  expect_equal(
+    parse_date_time(c("Sept102023", "Sept132023"), "bdy"),
+    as.POSIXct(c("2023-09-10", "2023-09-13"), tz = "UTC")
+  )
+})
+
 test_that("ymd function correctly parse b and B formats", {
   expect_equal(ymd("2004-Jan-15"), as.Date("2004-01-15"))
   expect_equal(ymd("2004-January-15"), as.Date("2004-01-15"))
