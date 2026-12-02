@@ -136,7 +136,8 @@ guess_formats <- function(x, orders, locale = Sys.getlocale("LC_TIME"),
 
     ## restriction: no numbers before or after
     ## fixme: using \\D*? because \\D+ doesn't work in flex match, why?
-    paste("^\\D*?\\b((",
+    ## A numeric field can start immediately after a letter or underscore.
+    paste("^\\D*?(?:\\b|(?=\\d))((",
       paste(unlist(flex_regs[fnames]), collapse = "\\D*?"),
       ")|(",
       paste(unlist(exact_regs[fnames]), collapse = "\\D*?"),
