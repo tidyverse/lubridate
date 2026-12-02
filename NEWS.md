@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* `guess_formats()` now recognises numeric dates after a letter or underscore,
+  as in `example_data_2019-02-19.xlsx` (#752).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.

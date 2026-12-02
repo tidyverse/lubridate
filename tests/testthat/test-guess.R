@@ -92,6 +92,18 @@ test_that("guess_format works with missing entries", {
   expect_null(guess_formats(NA, "mdy"))
 })
 
+test_that("guess_formats recognises numeric dates after a text prefix", {
+  formats <- guess_formats("example_data_2019-02-19.xlsx", "Ymd")
+  expect_true("example_data_%Y-%m-%d.xlsx" %in% formats)
+  expect_equal(
+    dmy(c("DOB_12/11/00", "D12/11/00"), quiet = TRUE),
+    rep(as.Date("2000-11-12"), 2)
+  )
+
+  expect_null(guess_formats("v2_data_2019-02-19.xlsx", "Ymd"))
+  expect_null(guess_formats("NotMarch 3 2010", "Bdy", locale = "C"))
+})
+
 test_that("guess_format consistently adds 0b for B and b", {
   # Abbreviated month names:
   expect_true("Obdy" %in% names(guess_formats("jan 3 2010", "bdy")))
