@@ -109,7 +109,7 @@ setClass("Period",
 #'   Arith,Period,ANY-method day,Period-method day<-,Period-method month,Period-method
 #'   month<-,Period-method year,Period-method year<-,Period-method date,Period-method
 #'   date<-,Period-method as.numeric,Period-method as.integer,Period-method
-#'   show,Period-method c,Period-method rep,Period-method [,Period-method
+#'   show,Period-method sign,Period-method c,Period-method rep,Period-method [,Period-method
 #'   [<-,Period,ANY,ANY,Period-method [[,Period-method [[<-,Period,ANY,ANY,Period-method
 #'   $,Period-method $<-,Period-method as.difftime,Period-method
 #'   as.character,Period-method +,Period,Duration-method +,Period,Interval-method
@@ -219,6 +219,11 @@ format.Period <- function(x, ...) {
 xtfrm.Period <- function(x) {
   xtfrm(period_to_seconds(x))
 }
+
+#' @export
+setMethod("sign", signature(x = "Period"), function(x) {
+  sign(period_to_seconds(x))
+})
 
 #' @export
 c.Period <- function(...) {
@@ -546,6 +551,7 @@ months.numeric <- function(x, abbreviate) {
 #'
 #' `period_to_seconds()` approximately converts a period to seconds assuming
 #' there are 365.25 days in a calendar year and 365.25/12 days in a month.
+#' `sign()` uses the same conversion for Period objects.
 #'
 #' @param x A numeric object. The number of seconds to coerce into a period.
 #' @return A number (period) that roughly equates to the period (seconds) given.

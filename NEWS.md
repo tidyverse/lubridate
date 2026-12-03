@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* `sign()` now returns the sign of the entire period, consistent with
+  `period_to_seconds()` (#1209).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.

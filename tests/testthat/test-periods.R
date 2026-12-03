@@ -625,6 +625,15 @@ test_that("summary.Period creates useful summary", {
 
 
 
+test_that("sign uses all components of a period", {
+  x <- days(c(-2, -1, 0, 1, 2, NA))
+  expect_identical(sign(x), c(-1, -1, 0, 1, 1, NA_real_))
+
+  mixed <- period(day = c(1, -1, 1), hour = c(-25, 25, -24))
+  expect_identical(sign(mixed), c(-1, 1, 0))
+  expect_identical(as.numeric(sign(ddays(c(-2, 0, 2)))), c(-1, 0, 1))
+})
+
 test_that("idempotentcy between period_to_seconds and seconds_to_period holds", {
   period <- period(years = 2, months = 3, days = 4, hour = 5, minutes = 6, seconds = 7)
   seconds <- 71319967

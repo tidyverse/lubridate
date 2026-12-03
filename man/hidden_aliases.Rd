@@ -188,6 +188,7 @@
 \alias{as.numeric,Period-method}
 \alias{as.integer,Period-method}
 \alias{show,Period-method}
+\alias{sign,Period-method}
 \alias{c,Period-method}
 \alias{rep,Period-method}
 \alias{[,Period-method}
