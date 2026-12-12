@@ -46,6 +46,10 @@ add_period_to_period <- function(per2, per1) {
 }
 
 add_period_to_date <- function(per, date) {
+  if (length(per) == 0L && length(date) == 1L) {
+    return(date[0])
+  }
+
   out <-
     timechange::time_add(date,
       years = per@year,
