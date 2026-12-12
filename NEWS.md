@@ -7,6 +7,9 @@ Version 1.9.5.9999 (dev)
   numbers for June through December.
 
 
+### Bug fixes
+* `unique()` compares all components of a `Period` and returns a `Period` vector (#1154).
+
 Version 1.9.5
 =============
 
