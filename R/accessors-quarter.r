@@ -12,8 +12,9 @@ NULL
 #'   return numeric quarter (default), "year.quarter" return the ending year and quarter
 #'   as a number of the form year.quarter, "date_first" or "date_last" - return the date
 #'   at the quarter's start or end, "year_start/end" - return a full description of the
-#'   quarter as a string which includes the start and end of the year
-#'   (ex. "2020/21 Q1").
+#'   quarter as a string with a single year for calendar years (e.g. "2021 Q1")
+#'   or the start and end years for fiscal years spanning two calendar years
+#'   (e.g. "2020/21 Q1").
 #' @param fiscal_start numeric indicating the starting month of a fiscal year.
 #' @param with_year logical indicating whether or not to include the quarter or
 #'   semester's year (deprecated; use the `type` parameter instead).
@@ -58,7 +59,11 @@ quarter <- function(x, type = "quarter", fiscal_start = 1, with_year = identical
       y =  year(x) + (m %in% nxt_year_months)
       out = y + (q / 10)
       if (type == "year_start/end") {
-        out = sprintf("%d/%d Q%d",  y - 1, y %% 100, q)
+        out <- if (fs == 0) {
+          sprintf("%d Q%d", y, q)
+        } else {
+          sprintf("%d/%d Q%d", y - 1, y %% 100, q)
+        }
       }
       out
     },

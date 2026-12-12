@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* `quarter(type = "year_start/end")` now shows a single year when the fiscal
+  year starts in January (e.g. "2025 Q3" instead of "2024/25 Q3") (#1196).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.
