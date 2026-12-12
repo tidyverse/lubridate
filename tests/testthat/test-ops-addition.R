@@ -57,7 +57,20 @@ test_that("addition with instants returns correct class", {
   expect_s3_class(z + dyears(1), "POSIXct")
 })
 
+test_that("a single instant recycles to the length of an empty period", {
+  dates <- list(
+    as.Date("1899-12-31"),
+    as.POSIXct("2008-01-01 00:00:00", tz = "America/New_York"),
+    as.POSIXlt("2008-01-01 00:00:00", tz = "America/New_York")
+  )
+  empty <- days(numeric())
 
+  for (date in dates) {
+    expect_identical(date + empty, date[0])
+    expect_identical(empty + date, date[0])
+    expect_identical(date - empty, date[0])
+  }
+})
 
 test_that("addition works as expected for periods", {
   time1 <- as.POSIXct("2008-01-02 00:00:00", tz = "UTC")
