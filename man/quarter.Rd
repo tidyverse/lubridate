@@ -23,8 +23,9 @@ be converted with as.POSIXlt}
 return numeric quarter (default), "year.quarter" return the ending year and quarter
 as a number of the form year.quarter, "date_first" or "date_last" - return the date
 at the quarter's start or end, "year_start/end" - return a full description of the
-quarter as a string which includes the start and end of the year
-(ex. "2020/21 Q1").}
+quarter as a string with a single year for calendar years (e.g. "2021 Q1")
+or the start and end years for fiscal years spanning two calendar years
+(e.g. "2020/21 Q1").}
 
 \item{fiscal_start}{numeric indicating the starting month of a fiscal year.}
 

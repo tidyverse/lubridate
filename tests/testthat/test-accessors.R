@@ -253,7 +253,7 @@ test_that("quarters accessor extracts correct quarter", {
   expect_equal(quarter(posct, type = "year.quarter"), 2010.4)
   expect_equal(quarter(posct, type = "date_first"), ymd("2010-10-01"))
   expect_equal(quarter(posct, type = "date_last"), ymd("2010-12-31"))
-  expect_equal(quarter(posct, type = "year_start/end"), "2009/10 Q4")
+  expect_equal(quarter(posct, type = "year_start/end"), "2010 Q4")
   expect_equal(quarter(posct, with_year = TRUE), 2010.4)
   expect_equal(quarter(posct, fiscal_start = 11), 1)
   expect_equal(quarter(posct, fiscal_start = -2), 1)
@@ -267,7 +267,7 @@ test_that("quarters accessor extracts correct quarter", {
   expect_equal(quarter(poslt, type = "year.quarter"), 2010.4)
   expect_equal(quarter(poslt, type = "date_first"), ymd("2010-10-01"))
   expect_equal(quarter(poslt, type = "date_last"), ymd("2010-12-31"))
-  expect_equal(quarter(poslt, type = "year_start/end"), "2009/10 Q4")
+  expect_equal(quarter(poslt, type = "year_start/end"), "2010 Q4")
   expect_equal(quarter(poslt, with_year = TRUE), 2010.4)
   expect_equal(quarter(poslt, fiscal_start = 11), 1)
   expect_equal(quarter(poslt, fiscal_start = -2), 1)
@@ -281,7 +281,7 @@ test_that("quarters accessor extracts correct quarter", {
   expect_equal(quarter(date, type = "year.quarter"), 2010.4)
   expect_equal(quarter(date, type = "date_first"), ymd("2010-10-01"))
   expect_equal(quarter(date, type = "date_last"), ymd("2010-12-31"))
-  expect_equal(quarter(date, type = "year_start/end"), "2009/10 Q4")
+  expect_equal(quarter(date, type = "year_start/end"), "2010 Q4")
   expect_equal(quarter(date, with_year = TRUE), 2010.4)
   expect_equal(quarter(date, fiscal_start = 11), 1)
   expect_equal(quarter(date, fiscal_start = -2), 1)
@@ -439,6 +439,14 @@ test_that("quarters accessor extracts correct quarter", {
       "2020-06-30", "2020-09-30", "2020-12-31", "2021-03-31",
       "2021-06-30", "2021-09-30"
     ))
+  )
+})
+
+test_that("calendar quarters show only the year they belong to", {
+  x <- ymd(c("2024-12-31", "2025-01-01", "2025-08-27"))
+  expect_equal(
+    quarter(x, type = "year_start/end", fiscal_start = 1),
+    c("2024 Q4", "2025 Q1", "2025 Q3")
   )
 })
 
