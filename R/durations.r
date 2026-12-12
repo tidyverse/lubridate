@@ -33,6 +33,14 @@ check_duration <- function(object) {
 #' @export
 setClass("Duration", contains = c("Timespan", "numeric"), validity = check_duration)
 
+setMethod("initialize", "Duration", function(.Object, ...) {
+  .Object <- methods::callNextMethod()
+  if (is.integer(.Object@.Data)) {
+    storage.mode(.Object@.Data) <- "double"
+  }
+  .Object
+})
+
 #' @name hidden_aliases
 #' @aliases Compare,Duration,ANY-method Compare,Duration,Duration-method
 #'   Compare,difftime,Duration-method Compare,ANY,Duration-method

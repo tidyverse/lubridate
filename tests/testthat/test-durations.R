@@ -34,6 +34,16 @@ test_that("duration constructor doesn't accept non-numeric or non-character inpu
   expect_error(duration(interval(ymd("2014-01-01"), ymd("2015-01-01"))))
 })
 
+test_that("Duration constructors store integer input as double", {
+  x <- c(a = 1L, b = NA_integer_)
+  expected <- dseconds(c(a = 1, b = NA_real_))
+
+  expect_identical(dseconds(x), expected)
+  expect_identical(as.duration(x), expected)
+  expect_identical(new("Duration", x), expected)
+  expect_identical(dseconds(integer()), dseconds(numeric()))
+})
+
 test_that("make_difftime works as expected", {
   x <- as.POSIXct("2008-08-03 13:01:59", tz = "UTC")
   y <- difftime(x + 5 + 30 * 60 + 60 * 60 + 14 * 24 * 60 * 60, x, tz = "UTC")

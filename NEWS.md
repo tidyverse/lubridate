@@ -5,6 +5,8 @@ Version 1.9.5.9999 (dev)
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.
+* Duration constructors now store integer inputs as doubles, so row binding
+  data frames with those durations works (#1131).
 
 
 Version 1.9.5
