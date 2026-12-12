@@ -13,6 +13,12 @@
 ##' `All formats failed to parse` error. In such cases please see
 ##' [parse_date_time()] for a more flexible parsing interface.
 ##'
+##' The `...` argument takes date values. Passing a named argument such as
+##' `format = "%Y/%m/%d"` supplies another date value and can add an `NA`
+##' to the result. For a known date format that includes a year, month, and day,
+##' use [base::as.Date()] with `format`. For a known date-time format, use
+##' [parse_date_time()] with `orders` and `exact = TRUE`.
+##'
 ##' If the `truncated` parameter is non-zero, the `ymd()` functions also check for
 ##' truncated formats. For example, `ymd()` with `truncated = 2` will also
 ##' parse incomplete dates like `2012-06` and `2012`.
@@ -53,6 +59,12 @@
 ##' ## TRUE
 ##' dmy(010210)
 ##' mdy(010210)
+##'
+##' ## Parse year and month
+##' ym(c("2019 Jan", "2019 Mar"), locale = "C")
+##'
+##' ## Parse an explicit date format
+##' as.Date(c("2009/01/01", "2009/01/02"), format = "%Y/%m/%d")
 ##'
 ##' yq('2014.2')
 ##'

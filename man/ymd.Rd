@@ -99,6 +99,12 @@ and the date-time format won't be guessed resulting in
 \verb{All formats failed to parse} error. In such cases please see
 \code{\link[=parse_date_time]{parse_date_time()}} for a more flexible parsing interface.
 
+The \code{...} argument takes date values. Passing a named argument such as
+\code{format = "\%Y/\%m/\%d"} supplies another date value and can add an \code{NA}
+to the result. For a known date format that includes a year, month, and day,
+use \code{\link[base:as.Date]{base::as.Date()}} with \code{format}. For a known date-time format, use
+\code{\link[=parse_date_time]{parse_date_time()}} with \code{orders} and \code{exact = TRUE}.
+
 If the \code{truncated} parameter is non-zero, the \code{ymd()} functions also check for
 truncated formats. For example, \code{ymd()} with \code{truncated = 2} will also
 parse incomplete dates like \code{2012-06} and \code{2012}.
@@ -125,6 +131,12 @@ now() > ymd(20090101)
 ## TRUE
 dmy(010210)
 mdy(010210)
+
+## Parse year and month
+ym(c("2019 Jan", "2019 Mar"), locale = "C")
+
+## Parse an explicit date format
+as.Date(c("2009/01/01", "2009/01/02"), format = "\%Y/\%m/\%d")
 
 yq('2014.2')
 
