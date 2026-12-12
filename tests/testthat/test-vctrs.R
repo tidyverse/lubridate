@@ -313,6 +313,13 @@ test_that("can row bind data frames with Duration objects", {
   )
 })
 
+test_that("can row bind data frames with Duration objects created from integers", {
+  expect_identical(
+    vec_rbind(data.frame(x = dseconds(c(1L, NA_integer_)))),
+    data.frame(x = dseconds(c(1, NA_real_)))
+  )
+})
+
 test_that("can column bind Duration objects", {
   expect_identical(
     vec_cbind(x = ddays(1), y = ddays(1:2)),
