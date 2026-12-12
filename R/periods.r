@@ -221,6 +221,27 @@ xtfrm.Period <- function(x) {
 }
 
 #' @export
+unique.Period <- function(x, incomparables = FALSE, ...) {
+  no_incomparables <- is.logical(incomparables) &&
+    identical(as.vector(incomparables), FALSE)
+  if (length(incomparables) > 0L && !no_incomparables) {
+    incomparables <- period_keys(as.period(incomparables))
+  }
+
+  keep <- !duplicated(period_keys(x), incomparables, ...)
+  out <- x[keep]
+  if (!is.null(names(x))) {
+    names(out) <- names(x)[keep]
+  }
+  out
+}
+
+period_keys <- function(x) {
+  # Give integer-backed Periods the same key type as double-backed Periods.
+  Map(c, x@year, x@month, x@day, x@hour, x@minute, as.double(x@.Data))
+}
+
+#' @export
 c.Period <- function(...) {
   dots <- list(...)
   nempty <- lengths(dots) != 0

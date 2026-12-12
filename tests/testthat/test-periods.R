@@ -6,6 +6,45 @@ test_that("period() returns zero-length vector", {
   expect_output(print(x), "<Period[0]>", fixed = TRUE)
 })
 
+test_that("unique() compares every component of a Period", {
+  x <- c(
+    days(c(2, 1, 2)), hours(24), minutes(1), seconds(60),
+    months(2), years(1), as.period(c(NA, NA)), seconds(c(1, 1 + 1e-12))
+  )
+
+  expect_identical(base::unique(x), x[c(1, 2, 4:9, 11, 12)])
+  expect_identical(base::unique(period()), period())
+})
+
+test_that("unique() respects fromLast and incomparables for Periods", {
+  x <- c(days(c(2, 1, 2)), hours(24), days(1))
+
+  expect_identical(unique(x, fromLast = TRUE), x[c(3, 4, 5)])
+  expect_identical(unique(x, incomparables = days(1)), x[c(1, 2, 4, 5)])
+  expect_identical(unique(x, incomparables = "1 day"), x[c(1, 2, 4, 5)])
+  expect_identical(unique(x, incomparables = NULL), x[c(1, 2, 4)])
+
+  x <- c(seconds(c(0, 0)), as.period(c(NA, NA)))
+  expect_identical(unique(x, incomparables = c(x = FALSE)), x[c(1, 3)])
+  expect_identical(unique(x, incomparables = NA), x[c(1, 3, 4)])
+})
+
+test_that("unique() compares integer-backed and double-backed Periods", {
+  x <- new("Period", c(0L, 0L), day = c(1L, 1L))
+  y <- days(c(1, 1))
+
+  expect_identical(unique(x, incomparables = days(1)), x)
+  expect_identical(unique(y, incomparables = x), y)
+})
+
+test_that("unique() retains the names of the selected Periods", {
+  skip_if_cant_set_s4_names()
+  x <- stats::setNames(days(c(1, 2, 1)), letters[1:3])
+
+  expect_named(unique(x), c("a", "b"))
+  expect_named(unique(x, fromLast = TRUE), c("b", "c"))
+})
+
 test_that("period(0-len-vec, ...) returns zero-length period", {
   x <- period(character())
   expect_s4_class(x, "Period")
