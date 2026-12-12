@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* The `ymd()` help explains how named arguments in `...` are treated as date
+  inputs and how to specify a known format (#1225).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.
