@@ -65,4 +65,7 @@ evalqOnLoad({
 
 
 check_tzones <-
-  tryCatch(base::.check_tzones, error = function(...) base::check_tzones)
+  tryCatch(
+    get(".check_tzones", envir = baseenv(), inherits = FALSE),
+    error = function(e) get("check_tzones", envir = baseenv(), inherits = FALSE)
+  )
