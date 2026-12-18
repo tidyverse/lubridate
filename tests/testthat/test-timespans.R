@@ -11,6 +11,18 @@ test_that("is.timespan works as expected", {
   )))
 })
 
+test_that("as.list() preserves periods and durations", {
+  x <- hours(1:2) + minutes(3:4)
+  expect_identical(as.list(x), list(hours(1) + minutes(3), hours(2) + minutes(4)))
+
+  y <- dhours(c(1, NA))
+  names(y) <- c("a", "b")
+  expect_identical(as.list(y), list(a = dhours(1), b = dhours(NA_real_)))
+
+  expect_identical(as.list(hours(numeric())), list())
+  expect_identical(as.list(dhours(numeric())), list())
+})
+
 test_that("time_length works as expected", {
   expect_equal(
     time_length(period(1, "day")), # period
