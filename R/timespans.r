@@ -30,6 +30,16 @@ setClass("Timespan")
 #' is.timespan(duration(second = 1)) # TRUE
 is.timespan <- function(x) is(x, "Timespan")
 
+#' @export
+as.list.Period <- function(x, ...) {
+  out <- lapply(seq_along(x), function(i) x[[i]])
+  names(out) <- names(x)
+  out
+}
+
+#' @export
+as.list.Duration <- as.list.Period
+
 #' Description of time span classes in lubridate
 #'
 #' @description
