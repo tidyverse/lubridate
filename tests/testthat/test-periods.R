@@ -645,6 +645,20 @@ test_that("direct reation of periods works as expected", {
 })
 
 
+test_that("converting a Period to Date or POSIXct requires an origin", {
+  x <- years(1)
+  expect_error(as.Date(x), "Period.*origin")
+  expect_error(as.POSIXct(x), "Period.*origin")
+  expect_error(difftime(x, x), "Period.*origin")
+
+  origin <- as.Date("2020-01-01")
+  expect_equal(as.Date(x, origin = origin), as.Date("2021-01-01"))
+  expect_equal(
+    as.POSIXct(x, tz = "UTC", origin = origin),
+    as.POSIXct("2021-01-01", tz = "UTC")
+  )
+})
+
 test_that("period arithmetic works with infinite times", {
   #1113
   skip("FIXME: activate when timechange#29 isfixed")

@@ -56,6 +56,23 @@ as.POSIXct.zoo <- function(x, tz = "", ...) as.POSIXct(zoo::index(x))
 #' @export
 as.POSIXlt.tis <- function(x, tz = "", ...) as.Date(x)
 
+# The numeric data of a Period only represents its seconds component.
+#' @export
+as.Date.Period <- function(x, origin, ...) {
+  if (missing(origin)) {
+    stop("Cannot convert a Period to Date without an origin.")
+  }
+  NextMethod()
+}
+
+#' @export
+as.POSIXct.Period <- function(x, tz = "", origin, ...) {
+  if (missing(origin)) {
+    stop("Cannot convert a Period to POSIXct without an origin.")
+  }
+  NextMethod()
+}
+
 #' Convenience method to reclass dates post-modification.
 #' @keywords internal
 #'
