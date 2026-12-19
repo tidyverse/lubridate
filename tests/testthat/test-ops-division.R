@@ -162,3 +162,8 @@ test_that("dividing vectors works for durations", {
   expect_equal(dhours(9) / c(3, 1), dhours(c(3, 9)))
   expect_s4_class(dhours(9) / c(3, 1), "Duration")
 })
+
+test_that("interval division is correct for months", {
+  expect_equal((ymd("2023-02-01") %--% ymd("2023-03-01")) / months(1), 1)
+  expect_equal((ymd("2023-02-01") %--% ymd("2023-03-02")) / months(1), 1 + 1/31)
+})
