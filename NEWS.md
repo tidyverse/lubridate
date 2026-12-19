@@ -2,6 +2,8 @@ Version 1.9.5.9999 (dev)
 =======================
 
 ### Changes
+* `as.Date()` and `as.POSIXct()` now error when given a `Period` without an
+  `origin`, instead of interpreting its seconds component as a date or time (#993).
 * Fix `month<-` assignment by month name. "April" and "May" were missing from
   the lookup table, which produced `NA` for those names and incorrect month
   numbers for June through December.
