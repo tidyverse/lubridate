@@ -45,9 +45,10 @@ elements in \code{unit}. If range of \code{unit} vector does not cover the range
 \code{x} \code{ceiling_date()} and \code{floor_date()} round to the \code{max(x)} and \code{min(x)}
 for elements that fall outside of \code{range(unit)}.}
 
-\item{week_start}{week start day (Default is 7, Sunday. Set \code{lubridate.week.start} to
-override). Full or abbreviated names of the days of the week can be in English or
-as provided by the current locale.}
+\item{week_start}{First day of the week. This affects the result only when
+rounding to weeks, such as \code{unit = "week"}. Specify \code{1} for Monday through
+\code{7} for Sunday, or use a full or abbreviated English weekday name. The
+default is Sunday. Set \code{options(lubridate.week.start = ...)} to change it.}
 
 \item{change_on_boundary}{if this is \code{NULL} (the default), instants on the
 boundary remain unchanged, but \code{Date} objects are rounded up to the next
@@ -128,6 +129,7 @@ round_date(x, "hour")
 round_date(x, "2 hours")
 round_date(x, "day")
 round_date(x, "week")
+round_date(x, "week", week_start = "Monday")
 round_date(x, "month")
 round_date(x, "bimonth")
 round_date(x, "quarter") == round_date(x, "3 months")
