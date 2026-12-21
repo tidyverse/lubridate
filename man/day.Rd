@@ -45,31 +45,30 @@ yday(x) <- value
 \item{x}{a POSIXct, POSIXlt, Date, chron, yearmon, yearqtr, zoo, zooreg, timeDate,
 xts, its, ti, jul, timeSeries, or fts object.}
 
-\item{label}{logical. Only available for wday. TRUE will display the day of the week
-as an ordered factor of character strings, such as "Sunday." FALSE will display the
-day of the week as a number.}
+\item{label}{Logical. For \code{wday()}, \code{TRUE} returns day names as an ordered
+factor. \code{FALSE} returns day numbers.}
 
 \item{abbr}{logical. Only available for wday. FALSE will display the day of the week
 as an ordered factor of character strings, such as "Sunday." TRUE will display an
 abbreviated version of the label, such as "Sun". abbr is disregarded if label =
 FALSE.}
 
-\item{week_start}{day on which week starts following ISO conventions: 1 means Monday
-and 7 means Sunday (default). When \code{label = FALSE} and \code{week_start = 7}, the number
-returned for Sunday is 1, for Monday is 2, etc. When \code{label = TRUE}, the returned
-value is a factor with the first level being the week start (e.g. Sunday if
-\code{week_start = 7}). You can set \code{lubridate.week.start} option to control this
-parameter globally.}
+\item{week_start}{First day of the week. Specify \code{1} for Monday through \code{7}
+for Sunday, or use a full or abbreviated English weekday name. The default
+is Sunday. Set \code{options(lubridate.week.start = ...)} to change the default.
 
-\item{locale}{locale to use for day names. Default to current locale.}
+When \code{label = FALSE}, \code{wday()} numbers the days from \code{1} at the start of the
+week. When \code{label = TRUE}, the first level of the ordered factor is the
+first day of the week.}
 
-\item{value}{(for \verb{wday<-}) a numeric or a string giving the name of the day in the
-current locale or in English. Can be abbreviated. When a string, the value of
-\code{week_start} is ignored.}
+\item{locale}{locale to use for displayed day names. Default to current locale.}
+
+\item{value}{For \verb{wday<-()}, a number or a full or abbreviated English
+weekday name. For numbers, \code{week_start} sets which day is \code{1}.}
 }
 \value{
-\code{wday()} returns the day of the week as a decimal number or an ordered factor
-if label is \code{TRUE}.
+\code{wday()} returns the day of the week as a number when \code{label = FALSE}
+or as an ordered factor when \code{label = TRUE}.
 }
 \description{
 Get/set days component of a date-time
@@ -88,6 +87,10 @@ wday(x, week_start = 7) # 4
 
 wday(x, label = TRUE, week_start = 7) # Wed (Sun is the first level)
 wday(x, label = TRUE, week_start = 1) # Wed (Mon is the first level)
+
+monday <- as.Date("2024-01-01")
+wday(monday, week_start = "Tuesday") # 7
+wday(monday, label = TRUE, week_start = 2, locale = "C") # Mon, Tue first
 
 wday(ymd(080101))
 wday(ymd(080101), label = TRUE, abbr = FALSE)

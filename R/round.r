@@ -69,8 +69,10 @@
 #'   next boundary. If this is `FALSE`, nothing on the boundary is rounded up at
 #'   all. This was the default for \pkg{lubridate} prior to `v1.6.0`. See
 #'   section `Rounding Up Date Objects` below for more details.
-#'
-#' @inheritParams DateTimeUpdate
+#' @param week_start First day of the week. This affects the result only when
+#'   rounding to weeks, such as `unit = "week"`. Specify `1` for Monday through
+#'   `7` for Sunday, or use a full or abbreviated English weekday name. The
+#'   default is Sunday. Set `options(lubridate.week.start = ...)` to change it.
 #' @return When `unit` is a string, return a Date object if `x` is a Date and
 #'   `unit` is larger or equal than "day", otherwise a POSIXct object. When
 #'   `unit` is a date-time object, return a date-time object of the same class
@@ -92,6 +94,7 @@
 #' round_date(x, "2 hours")
 #' round_date(x, "day")
 #' round_date(x, "week")
+#' round_date(x, "week", week_start = "Monday")
 #' round_date(x, "month")
 #' round_date(x, "bimonth")
 #' round_date(x, "quarter") == round_date(x, "3 months")
